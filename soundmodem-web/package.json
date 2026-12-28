@@ -8,6 +8,6 @@
   },
   "devDependencies": {
     "@packet-net/ax25": "0.23.0",
-    "@packet-net/soundmodem": "0.71.0"
+    "@packet-net/soundmodem": "0.128.0"
   }
 }
