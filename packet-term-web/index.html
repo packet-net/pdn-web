@@ -210,7 +210,10 @@
 
   /* Phosphor scrollbar. xterm 6 draws its own (.scrollbar > .slider) rather
      than using the browser's, so ::-webkit-scrollbar no longer reaches it.
-     Its width and colours are set in the Terminal options below. */
+     Its width and colours are set in the Terminal options below. Its
+     stylesheet still gives the now-empty viewport overflow-y: scroll, which
+     shows a second, native scrollbar wherever those take up space. */
+  .xterm .xterm-viewport { overflow-y: hidden; }
   .xterm .xterm-scrollable-element > .scrollbar.vertical {
     border-left: 1px solid var(--phosphor-deep);
   }
@@ -454,6 +457,7 @@
         scrollbarSliderBackground:       '#1f9c3f',
         scrollbarSliderHoverBackground:  '#33ff66',
         scrollbarSliderActiveBackground: '#33ff66',
+        overviewRulerBorder: '#0d4a1d',   // the track's edge; white by default
         black:   '#0a0a0a', red:     '#ff5555', green:   '#33ff66',
         yellow:  '#ffb84d', blue:    '#4dd0ff', magenta: '#ff66cc',
         cyan:    '#66ffcc', white:   '#bbeecc',
