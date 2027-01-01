@@ -15,7 +15,7 @@ on:
     branches: [main]
     paths:
       - 'packet-term-web/**'
-      - '.github/workflows/publish.yml'
+      - '.github/workflows/publish-packet-term-web.yml'
   workflow_dispatch:
     # Manual force-publish - useful if you've redeployed by hand and
     # want CI to re-establish the canonical state.
@@ -38,7 +38,7 @@ jobs:
       # folder 4852 = packet-term.m0lte.uk static-site folder.
       OARC_FOLDER_ID: '4852'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Check the tools this job needs
         run: scripts/ci-require-tools.sh curl:curl python3:python3
