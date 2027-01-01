@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm@6.0.0/css/xterm.css">
 
 <style>
   /* ─── Token system ─────────────────────────────────────────────── */
@@ -208,32 +208,14 @@
     opacity: 0;
   }
 
-  /* Phosphor scrollbar for the terminal viewport. xterm's overlay
-     handles wheel scrolling on canvas; the visible track lives on
-     .xterm-viewport. Match the CRT aesthetic. */
-  .xterm .xterm-viewport {
-    /* Firefox */
-    scrollbar-width: thin;
-    scrollbar-color: var(--phosphor-dim) transparent;
-  }
-  .xterm .xterm-viewport::-webkit-scrollbar {
-    width: 10px;
-    background: transparent;
-  }
-  .xterm .xterm-viewport::-webkit-scrollbar-track {
-    background: transparent;
+  /* Phosphor scrollbar. xterm 6 draws its own (.scrollbar > .slider) rather
+     than using the browser's, so ::-webkit-scrollbar no longer reaches it.
+     Its width and colours are set in the Terminal options below. */
+  .xterm .xterm-scrollable-element > .scrollbar.vertical {
     border-left: 1px solid var(--phosphor-deep);
   }
-  .xterm .xterm-viewport::-webkit-scrollbar-thumb {
-    background: var(--phosphor-dim);
-    border-radius: 0;
+  .xterm .xterm-scrollable-element > .scrollbar.vertical > .slider {
     box-shadow: 0 0 6px rgba(51, 255, 102, 0.45) inset;
-  }
-  .xterm .xterm-viewport::-webkit-scrollbar-thumb:hover {
-    background: var(--phosphor);
-  }
-  .xterm .xterm-viewport::-webkit-scrollbar-corner {
-    background: transparent;
   }
 
   /* ─── Control rail ────────────────────────────────────────────── */
@@ -421,8 +403,8 @@
     // bump a version here only.
     const PKG = {
       ax25:     '@packet-net/ax25@0.23.0',
-      xterm:    'xterm@5.3.0',
-      xtermFit: 'xterm-addon-fit@0.8.0',
+      xterm:    '@xterm/xterm@6.0.0',
+      xtermFit: '@xterm/addon-fit@0.11.0',
     };
     const esm   = (spec) => `https://esm.sh/${spec}`;
     const verOf = (spec) => spec.slice(spec.lastIndexOf('@') + 1); // "@scope/n@1.2.3" -> "1.2.3"
@@ -462,12 +444,16 @@
       scrollback: 4000,
       convertEol: true,
       allowTransparency: true,
+      overviewRuler: { width: 10 },   // also the scrollbar's width
       theme: {
         background: 'rgba(0,0,0,0)',
         foreground: '#33ff66',
         cursor: '#33ff66',
         cursorAccent: '#000',
         selectionBackground: 'rgba(51,255,102,0.28)',
+        scrollbarSliderBackground:       '#1f9c3f',
+        scrollbarSliderHoverBackground:  '#33ff66',
+        scrollbarSliderActiveBackground: '#33ff66',
         black:   '#0a0a0a', red:     '#ff5555', green:   '#33ff66',
         yellow:  '#ffb84d', blue:    '#4dd0ff', magenta: '#ff66cc',
         cyan:    '#66ffcc', white:   '#bbeecc',

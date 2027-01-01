@@ -56,7 +56,7 @@ Connected-mode only - no UI/UNPROTO send, no `via` digipeater paths, no mod-128.
 
 ## How the live site updates
 
-Pushes to `main` that touch `index.html` trigger [`.github/workflows/publish.yml`](.github/workflows/publish.yml), which uploads the file to OARC object storage. The OARC platform serves it back as the static site at `packet-term.m0lte.uk`. Round-trip from merge to live: ~10 seconds.
+Pushes to `main` that touch `index.html` trigger [`.github/workflows/publish-packet-term-web.yml`](../.github/workflows/publish-packet-term-web.yml), which uploads the file to OARC object storage. The OARC platform serves it back as the static site at `packet-term.m0lte.uk`. Round-trip from merge to live: ~10 seconds.
 
 ## Provenance
 
