@@ -1,0 +1,12 @@
+{
+  "name": "packet-term-web",
+  "private": true,
+  "type": "module",
+  "description": "The page test's dependencies. The page itself loads what it needs from a CDN at run time and has no build step.",
+  "scripts": {
+    "test": "node test/page.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}
