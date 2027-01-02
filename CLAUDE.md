@@ -29,8 +29,9 @@ The point of every app here is "an HTML file, no build, drop it on any static ho
 yourself reaching for vite, webpack or rollup, stop and ask. The ESM-via-CDN approach is
 deliberate: it lets somebody fork the file, change a colour and host it themselves.
 
-`soundmodem-web` has a `package.json` and a `node_modules`, and they are for its page probe and
-for `?local` development only. The page itself still imports from a CDN and still has no build.
+Each app has a `package.json` and a `node_modules`, and they are for its page test (and
+soundmodem-web's `?local` development) only. The pages themselves still import from a CDN and still
+have no build.
 
 ### The deploys are publicly visible
 
@@ -57,8 +58,10 @@ A TNC2 terminal over Web Serial KISS. Extracted from `m0lte/packet.net` on 2026-
 issue tracker, and moved into this repository on 2026-09-17.
 
 - **Pin npm versions exactly in the import URL**, never `@latest`. A pin means the deployed page
-  does not break silently when an upstream publishes a bad release. Bump in one PR and check it
-  in a browser before merging.
+  does not break silently when an upstream publishes a bad release. `package-upgrades.yml`
+  moves the pins, and only once the page test passes.
+- **Run the page test before pushing.** `npm test` in that directory drives the page in Chromium
+  with a pretend modem (`CHROME=/usr/bin/chromium` to choose the browser).
 - **Web Serial is Chromium only.** Do not feature-detect and polyfill Firefox or Safari. They do
   not support it, and the only honest UI is the existing "no Web Serial" modal.
 - Deployed to OARC object storage by `publish-packet-term-web.yml`, served from
